@@ -1,36 +1,73 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AI Video Generator
+
+A modern web app for generating AI videos from text prompts. Built with Next.js, Tailwind CSS, and integrations with leading AI video providers.
+
+## Features
+
+- **Text-to-Video Generation** - Describe what you want to see and get an AI-generated video
+- **Multiple AI Providers** - Choose between Replicate and fal.ai
+- **Multiple Models** - LTX-2 (with audio), Wan 2.2 Fast, Mochi 1, Wan 2.7
+- **Configurable Settings** - Aspect ratio, duration, negative prompts
+- **Video Gallery** - Browse and download all your generated videos
+- **Local Storage** - API keys and generation history persist in your browser
+- **Dark Theme** - Sleek, modern dark UI
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+You'll need an API key from at least one of the supported providers:
+
+- **Replicate** - Get your API token at [replicate.com/account/api-tokens](https://replicate.com/account/api-tokens)
+- **fal.ai** - Get your API key at [fal.ai/dashboard/keys](https://fal.ai/dashboard/keys)
+
+### Installation
+
+```bash
+npm install
+```
+
+### Development
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Usage
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Click **Settings** in the header
+2. Enter your API key for your preferred provider
+3. Write a text prompt describing the video you want
+4. Select a provider and model
+5. Click **Generate Video**
+6. Wait for the video to be generated (this can take a few minutes)
+7. Watch, download, or generate more videos
 
-## Learn More
+## Supported Models
 
-To learn more about Next.js, take a look at the following resources:
+| Provider | Model | Description |
+|----------|-------|-------------|
+| Replicate | LTX-2 Distilled | First open-source audio-video model, generates 1080p with synchronized sound |
+| Replicate | Wan 2.2 Fast | Alibaba's fast text-to-video, ~30s generation at $0.05/video |
+| Replicate | Mochi 1 | By Genmo, 10B param model with high-fidelity motion |
+| fal.ai | Wan 2.7 | Latest Wan model with audio support, up to 1080p 15s |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Tech Stack
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- [Next.js](https://nextjs.org) (App Router)
+- [Tailwind CSS](https://tailwindcss.com)
+- [Replicate](https://replicate.com) API
+- [fal.ai](https://fal.ai) API
+- [Lucide Icons](https://lucide.dev)
+- TypeScript
 
-## Deploy on Vercel
+## Architecture
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `src/app/page.tsx` - Main page with video generation UI
+- `src/app/api/generate/route.ts` - API route that dispatches to AI providers
+- `src/app/api/status/route.ts` - Polling endpoint for generation status
+- `src/lib/providers.ts` - Provider integrations (Replicate, fal.ai)
+- `src/lib/types.ts` - Shared types and provider config
+- `src/components/` - Reusable React components
